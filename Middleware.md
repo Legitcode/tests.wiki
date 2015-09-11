@@ -9,7 +9,7 @@ Importing bundled middleware is easy:
 finds dom nodes and adds them to the helpers array
 - `.use(Find, 'div')` finds all divs
 - `.use(Find, '.test')` finds all elements with the class test
-
+Inside the test method it is accessible via `this.helpers.elements.tagName`
 
 ###SetState 
 changes the component's state
