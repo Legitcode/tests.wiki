@@ -27,3 +27,26 @@ changes the component's state
   expect(this.component.state.test).to.be.equal('changed!')
 })
 ~~~
+
+###Simulate
+Simulates events on elements
+
+**arguments**
+_Object_
+
+`method` - `Simulate` method to be called
+
+`element` - element name from `this.helpers.elements`
+
+`options` - options to be passed to `Simulate` method
+
+**example**
+~~~js
+let spy = sinon.spy();
+
+Test(<TestComponent onClick={spy}/>)
+.use(Find, 'button')
+.use(Simulate, {method: 'click', element: 'button'})
+.test(function() {
+    expect(spy.called).to.be.true;
+})
