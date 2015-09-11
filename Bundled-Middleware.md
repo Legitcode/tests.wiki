@@ -1,7 +1,3 @@
-Feel free to add middleware you create to this page.
-
-##Bundled Middleware##
-
 1. [Find](https://github.com/Legitcode/tests/wiki/Middleware#find)
 2. [SetState](https://github.com/Legitcode/tests/wiki/Middleware#setstate)
 3. [Simulate](https://github.com/Legitcode/tests/wiki/Middleware#simulate)
