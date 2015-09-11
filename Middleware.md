@@ -1,6 +1,6 @@
 Feel free to add middleware you create to this page.
 
-**Bundled Middleware**
+##Bundled Middleware##
 Importing bundled middleware is easy:
 
 `import {Find} from 'legit-tests/middleware'`
