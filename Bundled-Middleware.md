@@ -18,6 +18,7 @@ Inside the test method it is accessible via `this.helpers.elements.tagName`
 .use(Find, 'div')
 .test(function() {
   //this.helpers.elements.div array of divs, or a single element if there's only one
+  // this.helpers.elements.mycomponent lowercases component names
 })
 ~~~
 ###SetState 
