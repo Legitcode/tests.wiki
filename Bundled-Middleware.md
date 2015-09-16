@@ -8,9 +8,9 @@ Importing bundled middleware is easy:
 
 ###Find 
 Finds dom nodes and adds them to the helpers array
-- `.use(Find, 'div')` finds all divs
-- `.use(Find, '.test')` finds all elements with the class test
-- `.use(Find, MyComponent)` finds all React Components of that class 
+- `.find('div')` finds all divs
+- `.find('.test')` finds all elements with the class test
+- `.find(MyComponent)` finds all React Components of that class 
 
 Inside the test method it is accessible via `this.helpers.elements.tagName`
 
@@ -25,7 +25,7 @@ Inside the test method it is accessible via `this.helpers.elements.tagName`
 changes the component's state
 
 ~~~js
-.use(SetState, {test: 'changed!'})
+.setState({test: 'changed!'})
 .test(function() {
   expect(this.component.state.test).to.be.equal('changed!')
 })
@@ -49,7 +49,7 @@ let spy = sinon.spy();
 
 Test(<TestComponent onClick={spy}/>)
 .use(Find, 'button')
-.use(Simulate, {method: 'click', element: 'button'})
+.simulate({method: 'click', element: 'button'})
 .test(function() {
     expect(spy.called).to.be.true;
 })
