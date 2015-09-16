@@ -10,6 +10,7 @@ Importing bundled middleware is easy:
 Finds dom nodes and adds them to the helpers array
 - `.use(Find, 'div')` finds all divs
 - `.use(Find, '.test')` finds all elements with the class test
+- `.use(Find, MyComponent)` finds all React Components of that class 
 
 Inside the test method it is accessible via `this.helpers.elements.tagName`
 
