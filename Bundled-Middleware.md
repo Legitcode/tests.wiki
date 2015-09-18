@@ -1,6 +1,7 @@
 1. [Find](https://github.com/Legitcode/tests/wiki/Middleware#find)
 2. [SetState](https://github.com/Legitcode/tests/wiki/Middleware#setstate)
 3. [Simulate](https://github.com/Legitcode/tests/wiki/Middleware#simulate)
+4. [renderToString](https://github.com/Legitcode/tests/wiki/Middleware#renderToString)
 
 Importing bundled middleware is easy:
 
@@ -54,3 +55,14 @@ Test(<TestComponent onClick={spy}/>)
 .test(function() {
     expect(spy.called).to.be.true;
 })
+
+###renderToString
+
+Returns the rendered version of the component as a string
+
+~~~js
+Test(<TestComponent test="wow"/>)
+.renderToString(string => {
+  expect(string).to.match(/Click Me/)
+})
+~~~
