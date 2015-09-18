@@ -55,6 +55,7 @@ Test(<TestComponent onClick={spy}/>)
 .test(function() {
     expect(spy.called).to.be.true;
 })
+~~~
 
 ###renderToString
 
