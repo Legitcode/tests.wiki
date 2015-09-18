@@ -1,7 +1,7 @@
 1. [Find](https://github.com/Legitcode/tests/wiki/Bundled-Middleware#find)
 2. [SetState](https://github.com/Legitcode/tests/wiki/Bundled-Middleware#setstate)
 3. [Simulate](https://github.com/Legitcode/tests/wiki/Bundled-Middleware#simulate)
-4. [renderToString](https://github.com/Legitcode/tests/wiki/Bundled-Middleware#renderToString)
+4. [renderToString](https://github.com/Legitcode/tests/wiki/Bundled-Middleware#rendertostring)
 
 Importing bundled middleware is easy:
 
