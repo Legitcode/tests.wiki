@@ -16,9 +16,10 @@ Inside the test method it is accessible via `this.helpers.elements.tagName`
 
 ~~~js
 .use(Find, 'div')
-.test(function() {
+.test(function({div}) {
   this.helpers.elements.div //array of divs, or a single element if there's only one
   this.helpers.elements.mycomponent //lowercases component names
+  div.props.children //if you're only doing .find, you can access the elements this way
 })
 ~~~
 ###SetState 
