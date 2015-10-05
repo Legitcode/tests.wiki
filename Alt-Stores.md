@@ -20,4 +20,4 @@ describe('My Store', () => {
 
 The wrapper will attempt to proxy any function calls other than `test` to your actions, so you can chain any actions you have defined right onto the test object and it will just work.
 
-The only object returned on test method is the store, so anything functions or objects available on the store singleton can be retrieved in the test callback.
+The only object returned on the test method is the store, so any functions or objects available on the store singleton can be retrieved in the test callback.
