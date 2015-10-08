@@ -4,7 +4,6 @@ Setting up your legit tests to always use certain middleware is easy:
 
 ~~~js
 import TestUtils from 'legit-tests/no-dom';
-import _ from 'lodash-compat';
 
 import {TestMethod} from '../custom/middleware';
 
