@@ -1,4 +1,4 @@
-1. [TestMethod](https://github.com/Legitcode/tests/wiki/Community-Middleware#TestMethod)
+1. [TestMethod](https://github.com/Legitcode/tests/wiki/Community-Middleware#testmethod)
 
 Setting up your legit tests to always use certain middleware is easy:
 
