@@ -57,6 +57,17 @@ Test(<TestComponent onClick={spy}/>)
 })
 ~~~
 
+~~~js
+let spy = sinon.spy();
+
+Test(<MyComponent />)
+.find('.thumbs-up-button')
+.simulate({ method: 'click', element: 'thumbs-up-button' })
+.test(() => {
+    expect(spy.called).to.be.true;
+})  
+~~~
+
 ###renderToString
 
 Returns the rendered version of the component as a string
