@@ -43,7 +43,6 @@ function TestMethod(methodName, fn){
 
 ###findSelector
 
-Use
 ~~~js
         it('should be able to use CSS selectors!', function(){
             Test(<ComponentVideo data={data}/>)
@@ -65,6 +64,7 @@ Use
  */
 
 import * as ReactTestUtils from 'react-addons-test-utils';
+import _ from 'lodash';
 
 function findSelector(selector, fn){
     var self = this;
