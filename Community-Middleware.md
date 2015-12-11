@@ -1,4 +1,5 @@
 1. [TestMethod](https://github.com/Legitcode/tests/wiki/Community-Middleware#testmethod)
+2. [findSelector](https://github.com/Legitcode/tests/wiki/Community-Middleware#findselector)
 
 Setting up your legit tests to always use certain middleware is easy:
 
@@ -37,5 +38,83 @@ import _ from 'lodash';
 function TestMethod(methodName, fn){
     var bound = _.bind(this.component.type.prototype[methodName], this.component);
     fn(bound);
+}
+~~~
+
+###findSelector
+
+Use
+~~~js
+        it('should be able to use CSS selectors!', function(){
+            Test(<ComponentVideo data={data}/>)
+            .findSelector('span#bob.single-theater-container[data-bob-thing]')
+            .test(function(){
+                expect(this.elements['span#bob.single-theater-container[data-bob-thing]']).to.be.ok;
+            });
+        });
+~~~
+
+~~~js
+/*
+ * For now only handles things like:
+ *     'span#bob.single-theater-container[data-bob-thing]'
+ * CANNOT handle
+ *     'span#bob .single-theater-container[data-bob-thing]'
+ * CANNOT handle
+ *     'span#bob > .single-theater-container[data-bob-thing]'
+ */
+
+import * as ReactTestUtils from 'react-addons-test-utils';
+
+function findSelector(selector, fn){
+    var self = this;
+    var foundElements = [];
+    var tokens = selector.split(/(?=\.)|(?=#)|(?=\[)/);
+
+    tokens
+    .forEach(function(subselector, key, collection){
+        var els;
+        switch (subselector[0]){
+            // class
+            case '.':
+                els = ReactTestUtils.scryRenderedDOMComponentsWithClass(self.instance, subselector.slice(1));
+                foundElements.push( Array.isArray(els) ? els : [els] );
+                break;
+
+            // id
+            case '#':
+                els = ReactTestUtils.findAllInRenderedTree(self.instance, function(component){
+                    if (component.id === subselector.slice(1)){
+                        return true;
+                    }
+                });
+                foundElements.push( Array.isArray(els) ? els : [els] );
+                break;
+
+            // data attribute
+            case '[':
+                els = ReactTestUtils.findAllInRenderedTree(self.instance, function(component){
+                    if (component.getAttribute) {
+                        return component.getAttribute(subselector.slice(1,-1));
+                    }
+                });
+                foundElements.push( Array.isArray(els) ? els : [els] );
+                break;
+
+            // tag
+            default:
+                els = ReactTestUtils.scryRenderedDOMComponentsWithTag(self.instance, subselector);
+                foundElements.push( Array.isArray(els) ? els : [els] );
+                break;
+        }
+    });
+
+    var elements = _.intersection.apply(_, foundElements);
+
+    if (Array.isArray(elements) && elements.length === 1) {
+        this.elements[selector] = elements[0];
+    } else {
+        this.elements[selector] = elements;
+    }
 }
 ~~~
