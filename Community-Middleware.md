@@ -44,13 +44,13 @@ function TestMethod(methodName, fn){
 ###findSelector
 
 ~~~js
-        it('should be able to use CSS selectors!', function(){
-            Test(<ComponentVideo data={data}/>)
-            .findSelector('span#bob.single-theater-container[data-bob-thing]')
-            .test(function(){
-                expect(this.elements['span#bob.single-theater-container[data-bob-thing]']).to.be.ok;
-            });
-        });
+it('should be able to use CSS selectors!', function(){
+  Test(<ComponentVideo data={data}/>)
+  .findSelector('span#bob.single-theater-container[data-bob-thing]')
+  .test(function(){
+    expect(this.elements['span#bob.single-theater-container[data-bob-thing]']).to.be.ok;
+  });
+});
 ~~~
 
 ~~~js
