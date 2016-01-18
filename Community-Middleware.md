@@ -1,5 +1,6 @@
 1. [TestMethod](https://github.com/Legitcode/tests/wiki/Community-Middleware#testmethod)
 2. [findSelector](https://github.com/Legitcode/tests/wiki/Community-Middleware#findselector)
+3. [findComponent](https://github.com/Legitcode/tests/wiki/Community-Middleware#findcomponent)
 
 Setting up your legit tests to always use certain middleware is easy:
 
@@ -116,5 +117,26 @@ function findSelector(selector, fn){
     } else {
         this.elements[selector] = elements;
     }
+}
+~~~
+
+###findComponent
+
+Usage
+~~~js
+            Test(<ComponentPage data={data} />)
+            .findComponent(ComponentForm)
+            .test(function(){
+                var state = this.components['ComponentForm'][0].state;
+                expect(state).to.equal({stuff: 'stuff'});
+            });
+~~~
+
+
+Source
+~~~js
+function findComponent(component){
+    this.components = this.components || {};
+    this.components[ component.displayName ] = ReactTestUtils.scryRenderedComponentsWithType(this.instance, component);
 }
 ~~~
