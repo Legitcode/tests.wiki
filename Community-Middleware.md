@@ -20,13 +20,14 @@ export { Test };
 
 ###TestMethod 
 Call and test React methods
-- `.testMethod('myMethod', function(myMethod){ ... })`
-- `.testMethod('getInitialState', function(getInitialState){ ... })`
+- `.testMethod(ComponentThing, 'myMethod', function(myMethod){ ... })`
+- `.testMethod(ComponentThing, 'getInitialState', function(getInitialState){ ... })`
 
 The method is passed to the callback already bound to the component instance.
 
 ~~~js
-.testMethod('myMethod', function(myMethod){ 
+// ComponentThing is a React class
+.testMethod(ComponentThing, 'myMethod', function(myMethod){ 
     expect( myMethod() ).to.be('returned value'); 
 })
 ~~~
@@ -34,8 +35,12 @@ The method is passed to the callback already bound to the component instance.
 src:
 ~~~js
 import _ from 'lodash';
-function TestMethod(methodName, fn){
-    var bound = _.bind(this.component.type.prototype[methodName], this.component);
+function testMethod(component, methodName, fn){
+    var method = methodName;
+    var componentName = component.displayName.toLowerCase();
+    this.find(component);
+    var componentInstance = this.elements[componentName];
+    var bound = _.bind(component.prototype[methodName], componentInstance);
     fn(bound);
 }
 ~~~
